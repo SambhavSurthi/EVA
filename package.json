@@ -1,0 +1,17 @@
+{
+  "name": "eva-governance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "EVA governance tooling (linters + GitHub sync). Code stacks land later per Architecture §23.",
+  "scripts": {
+    "lint:docs": "node scripts/lint-docs.mjs",
+    "lint:issues": "node scripts/lint-issues.mjs --stale-days 30",
+    "lint:logs": "node scripts/lint-logs.mjs",
+    "lint": "npm run lint:docs && npm run lint:issues && npm run lint:logs && npx prettier --check .",
+    "format": "npx prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3"
+  }
+}

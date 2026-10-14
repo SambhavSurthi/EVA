@@ -1,0 +1,9 @@
+# Owners — admin squash-merges everything into main
+* @admin
+/AGENTS.md @admin
+/AGENTRULES.md @admin
+/EVA_PRD.md @admin
+/EVA_Architecture.md @admin
+/core/ @admin
+/.github/ @admin
+/scripts/ @admin

@@ -1,0 +1,20 @@
+# Enforce LF everywhere (Prettier endOfLine: lf)
+* text=auto eol=lf
+*.md text diff=markdown
+*.json text
+*.yml text
+*.yaml text
+*.mjs text
+*.ts text
+*.tsx text
+*.py text
+*.rs text
+*.rego text
+# Binaries / weights / audio — never normalized, never committed (see .gitignore)
+*.gguf binary
+*.onnx binary
+*.bin binary
+*.exe binary
+*.msi binary
+*.wav binary
+*.mp3 binary
