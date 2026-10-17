@@ -9,6 +9,7 @@ let errors = 0;
 const REQUIRED = [
   "AGENTS.md",
   "AGENTRULES.md",
+  "BRANDING.md",
   "README.md",
   "EVA_PRD.md",
   "EVA_Architecture.md",

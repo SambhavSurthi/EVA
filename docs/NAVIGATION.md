@@ -9,11 +9,13 @@
 
 1. `AGENTRULES.md` — behavior, commit policy, logging, verification. Overrides your defaults.
 2. `AGENTS.md` — architecture summary, commands, conventions, env, testing, deployment.
-3. `README.md` — human reference (vision, roadmap, gates).
-4. `EVA_PRD.md` — requirements (WHAT). Skim §§1–7, then deep-dive your subsystem.
-5. `EVA_Architecture.md` — build design (HOW). Read §§2–3 overview, then your subsystem section.
-6. `docs/agent-logs/CONTRIBUTORS.md` + `KNOWN_ISSUES.md` — who is who, what is already broken.
-7. `docs/issues/README.md` — how to file/work/close `EVA-XXX` issues.
+3. `BRANDING.md` — design system (palette, type, motion, components, assets). **Mandatory before
+   creating or modifying any UI**; update it in the same PR when UI patterns change.
+4. `README.md` — human reference (vision, roadmap, gates).
+5. `EVA_PRD.md` — requirements (WHAT). Skim §§1–7, then deep-dive your subsystem.
+6. `EVA_Architecture.md` — build design (HOW). Read §§2–3 overview, then your subsystem section.
+7. `docs/agent-logs/CONTRIBUTORS.md` + `KNOWN_ISSUES.md` — who is who, what is already broken.
+8. `docs/issues/README.md` — how to file/work/close `EVA-XXX` issues.
 
 ### For humans (first day)
 
@@ -31,6 +33,7 @@ for severity + lifecycle.
 | ----------------------------------------------------------- | -------------------------------------------------------------------- | ----------- |
 | `AGENTS.md`                                                 | How to work (stack, cmds, map, conventions, env, testing, deploy)    | admin       |
 | `AGENTRULES.md`                                             | Mandatory behavior + proof-of-work                                   | admin       |
+| `BRANDING.md`                                               | Design system: palette, type, motion, components, assets (living)    | every agent |
 | `README.md`                                                 | Human overview + quickstart                                          | admin       |
 | `EVA_PRD.md`                                                | Requirements v1.0 (frozen; change via plan + approval)               | admin       |
 | `EVA_Architecture.md`                                       | Architecture v1.0 (frozen; change via plan + approval)               | admin       |
