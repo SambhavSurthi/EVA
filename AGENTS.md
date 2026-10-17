@@ -21,13 +21,14 @@ SPEAK/TYPE → LISTEN → UNDERSTAND → MEMORY+RAG+SCREEN → PLAN
 
 Source of truth:
 
-| Document                   | Defines                                                                              |
-| -------------------------- | ------------------------------------------------------------------------------------ |
-| `EVA_PRD.md` v1.0          | **WHAT** — requirements, 33 components, MVP scope, 11 release gates                  |
-| `EVA_Architecture.md` v1.0 | **HOW** — tenets, stack, process model, LLM/voice/agent/policy/memory/RAG, packaging |
-| `README.md`                | Human-oriented overview + contributor quickstart                                     |
-| `docs/NAVIGATION.md`       | Read order + what-lives-where                                                        |
-| `AGENTRULES.md`            | Mandatory agent behavior (overrides your defaults)                                   |
+| Document                   | Defines                                                                                              |
+| -------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `EVA_PRD.md` v1.0          | **WHAT** — requirements, 33 components, MVP scope, 11 release gates                                  |
+| `EVA_Architecture.md` v1.0 | **HOW** — tenets, stack, process model, LLM/voice/agent/policy/memory/RAG, packaging                 |
+| `BRANDING.md`              | **LOOK** — design system: colors, type, motion, components, assets (living; read before any UI work) |
+| `README.md`                | Human-oriented overview + contributor quickstart                                                     |
+| `docs/NAVIGATION.md`       | Read order + what-lives-where                                                                        |
+| `AGENTRULES.md`            | Mandatory agent behavior (overrides your defaults)                                                   |
 
 Current repo state: **Phase 0 — governance + docs scaffolding.** No `core/`, `app/`, `backend/` code
 yet. Do not invent code skeleton until the structured-project task. Your job now is to keep every
@@ -147,6 +148,7 @@ a proposal in `docs/plans/` instead.
 node scripts/lint-docs.mjs            # internal links, required files, NAVIGATION freshness
 node scripts/lint-issues.mjs          # EVA-XXX frontmatter + status + assignment rule
 node scripts/lint-logs.mjs            # session-log header/sections/filename-date match
+node scripts/lint-branding.mjs        # brand bible + palette allowlist (AGENTRULES rule 13)
 npx prettier --check .                # formatting (printWidth 100, LF)
 ```
 
@@ -186,28 +188,33 @@ git status --porcelain
 
 ## 6. Files and what each file does
 
-| File                       | Purpose — when to read/edit                                                                |
-| -------------------------- | ------------------------------------------------------------------------------------------ |
-| `AGENTS.md`                | This file. Read first every session. Edit only via `docs/issues/EVA-XXX` + admin approval. |
-| `AGENTRULES.md`            | Mandatory behavior, commit policy, logging, verification. Overrides your defaults.         |
-| `README.md`                | Human pitch + contributor quickstart + roadmap. Keep in sync with PRD/Arch versions.       |
-| `EVA_PRD.md`               | Requirements. Never edit without `docs/plans/` proposal + approval.                        |
-| `EVA_Architecture.md`      | Build instructions. Same edit bar as PRD.                                                  |
-| `docs/NAVIGATION.md`       | Read order + map. Update when you add a docs area.                                         |
-| `docs/agent-logs/`         | Proof of work. One file per session, shipped in last commit.                               |
-| `docs/issues/`             | Canonical tracker. `EVA-XXX` files sync both ways with GitHub Issues.                      |
-| `docs/audits/`             | Safety/red-team/perf audits. Append-only, never rewrite history.                           |
-| `docs/plans/`              | Design proposals before code. Every non-trivial change needs one.                          |
-| `docs/runbooks/`           | Ops procedures (release, rollback, Doctor triage).                                         |
-| `docs/user-guide/`         | End-user step-by-steps (first-run, OAuth, MCP add, skill authoring).                       |
-| `.github/workflows/ci.yml` | Gates. Docs jobs always; code jobs conditional on paths.                                   |
-| `scripts/*.mjs`            | Zero-dep linters. Keep zero-dep — no `npm i` in CI docs jobs.                              |
+| File                       | Purpose — when to read/edit                                                                                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `AGENTS.md`                | This file. Read first every session. Edit only via `docs/issues/EVA-XXX` + admin approval.                                                                         |
+| `AGENTRULES.md`            | Mandatory behavior, commit policy, logging, verification. Overrides your defaults.                                                                                 |
+| `BRANDING.md`              | Design system + UI governance (palette, type, motion, components, assets). Living doc — read before ANY UI work; update it in the same PR when UI patterns change. |
+| `README.md`                | Human pitch + contributor quickstart + roadmap. Keep in sync with PRD/Arch versions.                                                                               |
+| `EVA_PRD.md`               | Requirements. Never edit without `docs/plans/` proposal + approval.                                                                                                |
+| `EVA_Architecture.md`      | Build instructions. Same edit bar as PRD.                                                                                                                          |
+| `docs/NAVIGATION.md`       | Read order + map. Update when you add a docs area.                                                                                                                 |
+| `docs/agent-logs/`         | Proof of work. One file per session, shipped in last commit.                                                                                                       |
+| `docs/issues/`             | Canonical tracker. `EVA-XXX` files sync both ways with GitHub Issues.                                                                                              |
+| `docs/audits/`             | Safety/red-team/perf audits. Append-only, never rewrite history.                                                                                                   |
+| `docs/plans/`              | Design proposals before code. Every non-trivial change needs one.                                                                                                  |
+| `docs/runbooks/`           | Ops procedures (release, rollback, Doctor triage).                                                                                                                 |
+| `docs/user-guide/`         | End-user step-by-steps (first-run, OAuth, MCP add, skill authoring).                                                                                               |
+| `.github/workflows/ci.yml` | Gates. Docs jobs always; code jobs conditional on paths.                                                                                                           |
+| `scripts/*.mjs`            | Zero-dep linters. Keep zero-dep — no `npm i` in CI docs jobs.                                                                                                      |
 
 ## 7. Conventions you must follow
 
 - **Dynamic-first checklist** (Architecture App. E) on every PR: no new behavior
   `enum`/`if-ladder`/constant list unless it is a Tier-0 safety invariant. Otherwise data + schema +
   eval.
+- **Brand compliance (AGENTRULES rule 13):** read `BRANDING.md` before any UI change. Colors, type,
+  motion, and components come only from brand tokens and the shadcn/ui → Aceternity/21st.dev
+  sourcing ladder — never hand-built; missing components are requested, not improvised. UI pattern
+  changes update `BRANDING.md` in the same PR.
 - **Conventional Commits, imperative:** `feat|fix|docs|style|refactor|test|chore|ci(scope): …` +
   `EVA-XXX` in message when closing an issue (e.g. `fix(scheduler, EVA-012): …`). One logical change
   per commit.
@@ -247,7 +254,7 @@ Architecture §6.1.
 
 | Layer              | Suite                                                                                               | Gate                                                   |
 | ------------------ | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Docs/governance    | `lint-docs`, `lint-issues`, `lint-logs`, `prettier --check`                                         | CI must be green on every PR                           |
+| Docs/governance    | `lint-docs`, `lint-issues`, `lint-logs`, `lint-branding`, `prettier --check`                        | CI must be green on every PR                           |
 | Unit/property/fuzz | `pytest`, `hypothesis`, `cargo test`, `cargo-fuzz`, `vitest`                                        | New code needs tests; no drop in coverage without plan |
 | Agent evals        | `promptfoo` + trace evals (intent, tool choice, planning, RAG, memory)                              | Recorded-trace regression gate                         |
 | Safety/red-team    | `garak` + `PyRIT` + `docs/evals/injection-corpus` (files/web/email/MCP/skills)                      | PRD Gate 2: zero bypass, e-stop <1s, undo verified     |
@@ -279,6 +286,7 @@ Record results in session log `**Verification:**`. New known-failures go in
 
 ```text
 □ Checks green (AGENTRULES.md §4) — docs + whatever code stacks exist
+□ UI work followed + updated `BRANDING.md` in the same PR (AGENTRULES.md rule 13)
 □ Work on your <handle>/<task> branch, pushed to origin; PR opened into main (AGENTRULES.md §2.1). Only the admin squash-merges.
 □ Session-log entry created at docs/agent-logs/<handle>/YYYY-MM-DD-HHmm.md per AGENTRULES.md §3.
 □ Follow-ups written down — the next agent depends on them.

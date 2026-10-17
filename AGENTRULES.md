@@ -54,6 +54,13 @@
     manual-redeploy trigger exists, agents must NEVER read, edit, delete, `git add`/`git commit`,
     reformat, or list it in diffs/logs — treat it as if it does not exist. If it appears dirty in
     `git status`, leave it for the admin.
+13. **Brand and UI integrity.** Read `BRANDING.md` before creating or modifying any UI. Colors,
+    type, shape, motion, and components must come from `BRANDING.md` tokens and its shadcn/ui →
+    Aceternity UI/21st.dev sourcing ladder — no hand-built UI primitives (not even a Button), no
+    off-palette hexes (`scripts/lint-branding.mjs` enforces this once `app/` exists). If a needed
+    component is missing from the libraries, request it via `docs/plans/` — the user/admin provides
+    it; never improvise. Update `BRANDING.md` in the same PR when UI patterns change (its §12
+    evolution protocol); immutables (§1.3) need admin approval.
 
 ---
 
@@ -185,6 +192,7 @@ tsc/vitest/build runs (pass/fail + counts).
 | always                                    | `node scripts/lint-issues.mjs`                        | zero errors                                                           |
 | always                                    | `node scripts/lint-logs.mjs`                          | zero errors                                                           |
 | always                                    | `npx prettier --check .` (or `--write` then re-check) | zero formatting diffs                                                 |
+| always                                    | `node scripts/lint-branding.mjs`                      | zero errors (brand bible + palette allowlist once `app/` exists)      |
 | if `app/**` exists                        | `npx tsc --noEmit`                                    | zero NEW errors (backlog in `docs/agent-logs/KNOWN_ISSUES.md`)        |
 | if `app/**` exists                        | `npx vitest run`                                      | all tests pass                                                        |
 | if build-relevant change                  | `npm run build`                                       | succeeds (only when touching build config, deps, routes, server code) |
