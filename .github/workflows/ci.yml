@@ -26,6 +26,8 @@ jobs:
         run: node scripts/lint-issues.mjs --stale-days 30
       - name: Session-log lint
         run: node scripts/lint-logs.mjs
+      - name: Brand-bible lint
+        run: node scripts/lint-branding.mjs
 
   frontend:
     name: Frontend (if app/ exists)
